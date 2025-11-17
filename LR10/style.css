@@ -1,0 +1,102 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  color: #fff;
+  font-family: "Orbitron", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-image: url("photo/back.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.game-wrapper {
+  text-align: center;
+  background: rgba(10, 0, 30, 0.7);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 0 40px 10px #00ccff;
+  width: 90%;
+  max-width: 500px;
+  backdrop-filter: blur(6px);
+}
+
+h1 {
+  color: #00ccff;
+  text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
+}
+
+.slot-machine {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.reel {
+  width: 100px;
+  height: 100px;
+  font-size: 3rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.6);
+  border: 3px solid #00ffff;
+  border-radius: 15px;
+  box-shadow: 0 0 25px #00ffff;
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.reel.spin {
+  animation: spin 0.6s ease-in-out;
+}
+
+@keyframes spin {
+  0% { transform: rotateX(0deg) scale(0.5); filter: blur(10px); }
+  100% { transform: rotateX(720deg) scale(1); filter: blur(0px); }
+}
+
+.reel.win {
+  box-shadow: 0 0 40px 10px #ff00ff;
+  border-color: #ff00ff;
+  animation: win 1s ease-in-out infinite alternate;
+}
+
+@keyframes win {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+
+button {
+  background: linear-gradient(90deg, #00ccff, #ff00ff);
+  color: #fff;
+  font-size: 1.2rem;
+  border: none;
+  border-radius: 15px;
+  padding: 15px 40px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: 2px;
+}
+
+button:hover {
+  background: linear-gradient(90deg, #ff00ff, #00ccff);
+  box-shadow: 0 0 30px #00ffff;
+}
+
+#score {
+  color: #00ffff;
+  font-size: 1.1rem;
+  margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+  .reel {
+    width: 80px;
+    height: 80px;
+    font-size: 2.2rem;
+  }
+}
